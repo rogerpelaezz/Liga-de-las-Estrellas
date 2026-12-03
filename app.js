@@ -140,10 +140,11 @@
   }
   function renderAwards(data, stats){
     $('#award-cards').innerHTML=awards.map((award,index)=>{
-      if (award.key==='pichichi') {
-        const podium=stats.rankings.pichichi.slice(0,3);
-        const places=podium.length?podium.map((player,place)=>`<li><span class="podium-place">${place+1}.</span><span class="podium-player">${escapeHTML(player.nombre)}<small>${escapeHTML(findTeam(data,player.equipo).corto)}</small></span><strong>${player.goles} ${player.goles===1?'gol':'goles'}</strong></li>`).join(''):'<li class="podium-empty">Pendiente de resultados</li>';
-        return `<article class="award-card ${award.color} pichichi-podium"><div class="award-top"><span class="award-number">PREMIO 0${index+1}</span><div class="award-symbol">${ICONS[award.key]}</div></div><h3 class="award-name">${award.name}</h3><p class="award-subtitle">${award.subtitle}</p><div class="award-divider"></div><div class="award-winner-overline">TOP 3 GOLEADORES</div><ol class="pichichi-podium-list">${places}</ol><div class="award-bottom"><strong>TEMPORADA 2026/27</strong><span class="mini-line"></span></div></article>`;
+      if (award.key==='pichichi' || award.key==='zamora') {
+        const isZamora=award.key==='zamora';
+        const podium=stats.rankings[award.key].slice(0,3);
+        const places=podium.length?podium.map((player,place)=>`<li><span class="podium-place">${place+1}.</span><span class="podium-player">${escapeHTML(player.nombre)}<small>${escapeHTML(findTeam(data,player.equipo).corto)}</small></span><strong>${isZamora ? player.media.toFixed(2).replace('.',',')+' GC/PJ' : player.goles+' '+(player.goles===1?'gol':'goles')}</strong></li>`).join(''):'<li class="podium-empty">Pendiente de resultados</li>';
+        return `<article class="award-card ${award.color} pichichi-podium"><div class="award-top"><span class="award-number">PREMIO 0${index+1}</span><div class="award-symbol">${ICONS[award.key]}</div></div><h3 class="award-name">${award.name}</h3><p class="award-subtitle">${award.subtitle}</p><div class="award-divider"></div><div class="award-winner-overline">${isZamora?'TOP 3 PORTEROS · PROVISIONAL':'TOP 3 GOLEADORES'}</div><ol class="pichichi-podium-list">${places}</ol><div class="award-bottom"><strong>TEMPORADA 2026/27</strong><span class="mini-line"></span></div></article>`;
       }
       const winner=stats.results[award.key];
       const team=winner?findTeam(data,winner.equipo):null;
