@@ -154,7 +154,7 @@
   function renderRankings(data, stats) {
     $('#ranking-tables').innerHTML=awards.map(award=>{
       const rank=stats.rankings[award.key];
-      const display=award.key==='zamora'?rank.slice(0,data.equipos.length):rank;
+      const display=rank;
       let content;
       if (!rank.length){
         content=`<div class="empty-state"><div class="empty-icon">✳</div><strong>Aquí aún no hay nombres.</strong><p>${state.demo?'Cambia a otra fase para ver los partidos de ejemplo.':'Cuando se registren jugadores y actas, la clasificación aparecerá automáticamente.'}</p></div>`;
